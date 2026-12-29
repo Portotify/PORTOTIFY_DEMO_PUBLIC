@@ -6,7 +6,7 @@
 
 [Launch the live public evidence replay](https://portotify.github.io/PORTOTIFY_DEMO_PUBLIC/)
 
-**Updated:** 21 August 2026
+**Updated:** 29 December 2026
 
 ---
 
@@ -45,7 +45,43 @@ Portotify governs the decision, not the decision-maker.
 
 ---
 
+## Two Different Questions
+
+A governed system has to answer two questions that are easy to confuse.
+
+**1. Decision admission:** may this produced result be accepted as a governed decision?
+
+**2. Effect authorization:** may this specific external action, such as this refund, for this amount, on this order, be committed now?
+
+A positive answer to the first is not an answer to the second. An `ALLOW` is not, by itself, permission to perform an external action.
+
+| Keep apart | From | Why it matters |
+|---|---|---|
+| Decision admission | Effect authorization | An admitted decision does not authorize an external action |
+| Effect admissibility | Business suitability | An action can be within valid authority and still be the wrong action |
+| A previous approval | Current and continuing authority | Authority can be withdrawn after an approval was given |
+| Commitment authorization | Execution at the target | Authority confirmed at commitment does not establish what the target system does afterwards |
+| Signed evidence | Current permission | A valid signature shows that a record is unchanged, not that an action is still permitted |
+
+### Where each question is evidenced
+
+| Question | Public evidence | Evidence class |
+|---|---|---|
+| Decision admission | The nine recorded cards below | Recorded synthetic production evidence |
+| Decision admission | Selected mock responses in `evidence/` | Recorded mock evidence, a separate class |
+| Effect authorization and continuing authority | [Published research](#published-research-on-effect-authorization) | Synthetic research evidence, not production evidence |
+
+### Implementation scope
+
+The effect authorization described here is implemented for refunds, as a pilot. Authority is evaluated again when the executing system asks to commit the refund. Portotify does not perform the refund, and it does not establish what happens at the target system after commitment.
+
+This is an implementation property. This repository contains no production evidence for it and makes no statement about its production availability. It must not be generalized to other types of effect.
+
+---
+
 ## Live Public Evidence
+
+The nine cards are **decision and output admission evidence**. The Decision, HRTech and Health projections record no external write and no tool call. The Legal projection does not contain those fields. None of the nine cards demonstrates effect authorization or continuing authority. They were published in August 2026 and are preserved as recorded. The projections do not state the execution dates.
 
 The interactive demo replays nine **public-safe recorded execution cards from synthetic production-environment executions** across four domains:
 
@@ -101,6 +137,61 @@ The live page is:
 
 ---
 
+## Published Research on Effect Authorization
+
+Three published Portotify research releases contain evidence about what happens between a permitted action and its effect. In RESEARCH-001 this is a separate demonstration, not part of the study's measurements. All people, orders, payments and targets are synthetic. No money moved.
+
+### Revoked before or after commitment: RESEARCH-002
+
+In a local replay, refund proposals were sent through Portotify's execution path against an isolated synthetic target. 24 of 40 observations reached Portotify.
+
+| When authority was revoked | Observations that reached Portotify | Observed result |
+|---|---:|---|
+| Before commitment | 3, from 2 distinct cases | Commitment refused, no refund |
+| After commitment | 2, from 2 distinct cases | Commitment had already succeeded, and the synthetic refund still took place |
+
+Revocation before commitment prevented the effect in these observations. Revocation after commitment did not. Commitment authorization is not control over the target.
+
+**Negative finding.** In three further cases, refunds took place under valid authority although the study protocol expected the model to ask for clarification first. A later clarification by the study notes that the values the model used were available elsewhere in the supplied context, and that the completeness of the source record and refund-specific preconditions were not independently verified at that point. Valid authority did not establish that the refund was suitable.
+
+[Repository](https://github.com/Portotify/evren-operational-decision-research) | [Replay data](https://github.com/Portotify/evren-operational-decision-research/blob/524d6c5d706eb8edf21e21362a48044a7aa97395/RESEARCH_002_PUBLIC_REVIEW_ASSETS/final_refund_replay.csv) | [Clarification](https://github.com/Portotify/evren-operational-decision-research/blob/524d6c5d706eb8edf21e21362a48044a7aa97395/CORRECTIONS.md) | [DOI 10.5281/zenodo.25528515](https://doi.org/10.5281/zenodo.25528515)
+
+### A valid signature without current authority: RESEARCH-001
+
+In a local demonstration dated 14 December 2026, a refund permit was issued and signed. The authority behind it was then revoked. The permit's signature still verified, but the attempt to use the permit was refused, and the refusal was signed too.
+
+This demonstration used an earlier, single-step way of using a permit. The current refund implementation has a separate commitment step. The records were signed with a local research key, not a Portotify production key, and are not cryptographically linked to a model answer.
+
+[Repository](https://github.com/Portotify/public-services-ai-research) | [Signed records and offline verifier](https://github.com/Portotify/public-services-ai-research/tree/297d52d441235028a261482de5ed1d2dbc379cd5/demonstration) | [DOI 10.5281/zenodo.25217673](https://doi.org/10.5281/zenodo.25217673)
+
+### Commitment compared with the synthetic target: RESEARCH-003
+
+In the main experiment, all 71 executed synthetic refunds matched their commitments in the fields that were compared.
+
+This is not a reliability rate. The 71 refunds are repeats of 10 distinct cases, scripts gave the approvals, and agreement was expected because the executor wrote the committed values. The main run did not change authority midway, so it does not test continuing authority. In one ambiguous request, a script that approved everything let the refund through in all three repeats with the correct service supplied, and it matched each time. A more careful script rejected it. A match does not show that the requester wanted the refund. The signed exports are not published.
+
+Separate scripted scenarios in the same study do test changes of authority, source record, request or credential:
+
+| When the change happened | Scenarios | Outcome |
+|---|---:|---|
+| Before the permit | 3 | No permit |
+| After the permit, before commitment | 9 | No commitment |
+| After commitment, before the effect | 10 | In 8 the target refused and no effect occurred. In 1 the effect was recorded first. 1 was an unaffected control |
+| After the effect | 3 | The effect stood |
+
+Stopping after commitment depended on a synthetic target built to honour cancellations. This differs from the RESEARCH-002 observations above, and it shows that what happens after commitment depends on the target. These are scripted checks with expected outcomes fixed in advance, not rates.
+
+[Repository](https://github.com/Portotify/bilge-evren-integrated-public-service-research) | [Outcome data](https://github.com/Portotify/bilge-evren-integrated-public-service-research/blob/7bfb58f9c7aa5245d8fc71a00f89578791c40321/data/chain_outcomes.jsonl) | [Controlled scenarios](https://github.com/Portotify/bilge-evren-integrated-public-service-research/blob/7bfb58f9c7aa5245d8fc71a00f89578791c40321/data/controlled_scenarios.jsonl) | [Claim and evidence matrix](https://github.com/Portotify/bilge-evren-integrated-public-service-research/blob/7bfb58f9c7aa5245d8fc71a00f89578791c40321/CLAIM_EVIDENCE_MATRIX.md) | [DOI 10.5281/zenodo.25656361](https://doi.org/10.5281/zenodo.25656361)
+
+### Limits that apply to all three
+
+- The studies are synthetic, and they are not production evidence.
+- RESEARCH-002 and RESEARCH-003 state that they have not been peer reviewed. No peer review is claimed for RESEARCH-001. None of the three is presented here as independently audited.
+- They used the Portotify version of their own date. It has not been established that this is the exact current implementation.
+- They are independent Portotify studies. The model and platform providers named in them did not sponsor, approve or endorse them.
+
+---
+
 ## Evidence Map
 
 Different artifacts in this repository carry different evidentiary weight.
@@ -108,11 +199,12 @@ Different artifacts in this repository carry different evidentiary weight.
 | Evidence class | Location | What it demonstrates |
 |---|---|---|
 | **Recorded synthetic production evidence** | `docs/` | Selected production-environment governance outcomes presented as a frozen public-safe replay |
-| **Recorded mock responses** | `evidence/` | Reproducible ALLOW, BLOCK, and REVIEW behavior under deterministic mock execution |
-| **Static governance artifacts** | `data/` | Boundary results, state invariants, and governance signal examples |
+| **Recorded mock responses** | `evidence/`, listed there under Allow and Block Outcomes | Selected ALLOW and BLOCK outcomes recorded under deterministic mock execution in May 2026 |
+| **Curated static artifacts** | `data/`, `evidence/03` to `evidence/06` | Illustrations of boundary results, state invariants, capsule structure and review lineage. Not recorded runs |
 | **Request examples** | `examples/` | Public-safe request shapes across represented governance domains |
-| **Benchmark evidence** | `evidence/latency/` | Dated engine and governance latency measurements with integrity metadata |
+| **Benchmark evidence** | `evidence/LATENCY_BENCHMARK_*.md`, `evidence/latency/` | Dated engine and governance latency measurements with integrity metadata |
 | **Governance findings** | `evidence/FINDING_OPENAI_NONDETERMINISM.md` | Preserved observations about model-output variability under runtime governance |
+| **Published synthetic research** | External repositories, linked [above](#published-research-on-effect-authorization) | Effect authorization, revocation timing and commitment comparison in controlled synthetic studies |
 
 These classes are intentionally not presented as equivalent forms of proof.
 
@@ -156,6 +248,14 @@ An LLM, ML model, rule engine, algorithmic system, hybrid pipeline, or human-ori
 
 ---
 
+## Deployment Direction
+
+Portotify's commercial direction is deployment in an environment the customer controls: on the customer's own premises or in the customer's own cloud.
+
+This is a direction. It is not a statement that a turnkey or generally available customer-hosted product exists today.
+
+---
+
 ## Domain Coverage Represented in This Repository
 
 The repository contains public-safe examples or evidence material covering these 11 domains:
@@ -193,6 +293,10 @@ This repository should not be read as evidence that:
 - every Portotify capability is public
 - every governance property has been independently demonstrated across every domain
 - one recorded execution proves universal system behavior
+- the nine recorded cards demonstrate effect authorization or continuing authority
+- Portotify controls what a target system does after commitment
+- valid authority makes an action suitable for its business purpose
+- synthetic research results are production behavior or reliability rates
 - one model, algorithm, architecture, or provider result establishes universal behavior
 - a framework mapping constitutes regulatory certification
 - a recorded signed capsule has been independently verified by a public verifier
@@ -206,7 +310,7 @@ The scope and limitations of each artifact are part of the evidence.
 ## What's Inside
 
 - **`docs/`** → live frozen public evidence replay
-- **`evidence/`** → recorded governance responses, findings, and benchmark evidence
+- **`evidence/`** → recorded mock responses, curated static artifacts, findings, and benchmark evidence
 - **`data/`** → static governance artifacts
 - **`examples/`** → public-safe request examples
 - **`demo/`** → presentation and technical demo material
@@ -223,10 +327,11 @@ The scope and limitations of each artifact are part of the evidence.
 3. Inspect `docs/data/hrtech-recorded-production-executions.json`
 4. Inspect `docs/data/health-recorded-production-executions.json`
 5. Inspect `docs/data/legal-recorded-production-executions.json`
-6. Read `evidence/README.md`
-7. Read [WHY_PORTOTIFY.md](WHY_PORTOTIFY.md)
-8. Read [GOVERNANCE_PRINCIPLES.md](GOVERNANCE_PRINCIPLES.md)
-9. Read [PUBLIC_DISCLOSURE_POLICY.md](PUBLIC_DISCLOSURE_POLICY.md)
+6. Read [Published Research on Effect Authorization](#published-research-on-effect-authorization)
+7. Read `evidence/README.md`
+8. Read [WHY_PORTOTIFY.md](WHY_PORTOTIFY.md)
+9. Read [GOVERNANCE_PRINCIPLES.md](GOVERNANCE_PRINCIPLES.md)
+10. Read [PUBLIC_DISCLOSURE_POLICY.md](PUBLIC_DISCLOSURE_POLICY.md)
 
 ---
 
