@@ -2,9 +2,18 @@
   document.documentElement.classList.add("js");
   var replayButtons = document.querySelectorAll("[data-replay]");
   var resetButton = document.querySelector("[data-reset]");
+  var originalLabels = new Map();
   document.querySelectorAll(".replay-button").forEach(function (button) {
-    button.setAttribute("data-original-label", button.innerHTML);
+    var label = document.createDocumentFragment();
+    button.childNodes.forEach(function (node) {
+      label.appendChild(node.cloneNode(true));
+    });
+    originalLabels.set(button, label);
   });
+
+  function restoreLabel(button) {
+    button.replaceChildren(originalLabels.get(button).cloneNode(true));
+  }
 
   function resetReplay() {
     document.querySelectorAll("[data-replay-state]").forEach(function (card) {
@@ -14,7 +23,7 @@
 
     document.querySelectorAll(".replay-button").forEach(function (button) {
       button.setAttribute("aria-expanded", "false");
-      button.innerHTML = button.getAttribute("data-original-label");
+      restoreLabel(button);
     });
 
     document.getElementById("replay").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -31,7 +40,7 @@
 
     document.querySelectorAll(".replay-button").forEach(function (button) {
       button.setAttribute("aria-expanded", "false");
-      button.innerHTML = button.getAttribute("data-original-label");
+      restoreLabel(button);
     });
 
     target.classList.add("is-replayed");
