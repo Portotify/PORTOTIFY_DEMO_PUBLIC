@@ -1,6 +1,6 @@
 # Why Portotify?
 
-**Updated:** 19 August 2026
+**Updated:** 29 December 2026
 
 > A system can produce a decision.  
 > That does not mean it has the authority to make that decision consequential.
@@ -138,6 +138,28 @@ They define the governance boundary.
 
 ---
 
+## Approved Then Is Not Authorized Now
+
+Time passes between an approval and an action. In that time a mandate can be withdrawn, an approver can lose their role, or a limit can change.
+
+So a consequential external action raises its own question:
+
+> **Is this specific effect admissible, and is the authority for it still valid when it is about to be committed?**
+
+This separates ideas that often travel together:
+
+- **Admitted decision and authorized effect.** Accepting a decision does not authorize the refund, transfer or change that might follow from it.
+- **Admissible and suitable.** Authority can be valid while the action is still wrong for the business case. Governance of authority does not replace that judgment.
+- **Approved and still authorized.** An earlier approval is evidence of what was true at that time.
+- **Committed and executed.** Confirming authority at commitment does not establish what the target system does afterwards.
+- **Signed and permitted.** A signature can stay valid after the authority it describes has ended.
+
+Portotify's current implementation applies this to refunds, as a pilot.
+
+Published synthetic research shows where the boundary lies. In RESEARCH-002, revocation before commitment stopped the refund, and revocation after commitment did not. In controlled scenarios of RESEARCH-003, a synthetic target built to honour cancellations could still stop after commitment. What happens after commitment depends on the target. See [Published Research on Effect Authorization](README.md#published-research-on-effect-authorization).
+
+---
+
 ## What Portotify Does
 
 Within supported governed paths, Portotify evaluates whether a candidate decision may continue under the applicable governance rules.
@@ -177,6 +199,8 @@ Within the governed path represented by that execution, it is an authoritative g
 This does not imply that Portotify controls unrelated systems or every possible external path.
 
 The scope of enforcement is the scope of the governed integration.
+
+It also does not mean that Portotify controls execution at a target system after a commitment.
 
 ---
 
@@ -280,6 +304,9 @@ Portotify does not claim that:
 - regulatory mapping is regulatory certification
 - one successful execution proves universal behavior
 - an ALLOW verdict is permanent or universally reusable permission
+- an ALLOW verdict authorizes an external action by itself
+- valid authority makes an action suitable for its business purpose
+- authority confirmed at commitment controls later execution at the target
 
 Portotify is not a firewall, antivirus product, model evaluator, or generic monitoring dashboard.
 
@@ -308,6 +335,14 @@ human-assisted
 A future decision stack may combine several of these at once.
 
 Governance should not disappear merely because the producer changes.
+
+---
+
+## Where Portotify Is Heading
+
+The commercial direction is deployment in an environment the customer controls: the customer's own premises or the customer's own cloud.
+
+This describes a direction, not a turnkey or generally available product.
 
 ---
 

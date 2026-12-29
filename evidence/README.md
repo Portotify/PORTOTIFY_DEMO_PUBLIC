@@ -1,4 +1,4 @@
-# Evidence: Recorded Governance Responses
+# Evidence: Recorded Responses, Static Artifacts and Benchmarks
 
 This directory contains several distinct evidence classes. They are intentionally not treated as equivalent forms of proof.
 
@@ -7,6 +7,8 @@ This directory contains several distinct evidence classes. They are intentionall
 ### Recorded synthetic production evidence
 
 The GitHub Pages evidence window replays nine public-safe recorded execution cards from synthetic production-environment executions across Decision, HRTech, Health, and Legal.
+
+These cards are decision and output admission evidence. They were published in August 2026, and the projections do not state the execution dates. The Decision, HRTech and Health projections record no external write and no tool call. The Legal projection does not contain those fields. None of the nine cards shows effect authorization or continuing authority.
 
 The underlying projections are:
 
@@ -23,13 +25,13 @@ The underlying projections are:
   - Health F: BLOCKED at post-execution for an internally inconsistent external interaction status/severity snapshot
 
 - `../docs/data/legal-recorded-production-executions.json`
-  - Legal G1: COMPLETED with `blocked: false` — the first execution in a separate fixed five-run batch specified before execution, repeating one fixed synthetic contract payload with no retries and no outcome-dependent stopping (5/5 completed, 0 Legal authority blocks observed across that batch)
+  - Legal G1: COMPLETED with `blocked: false`; the first execution in a separate fixed five-run batch specified before execution, repeating one fixed synthetic contract payload with no retries and no outcome-dependent stopping (5/5 completed, 0 Legal authority blocks observed across that batch)
   - Legal G2: BLOCKED at post-execution with `UNVERIFIABLE_GAP_ABSENCE`, on its own separate synthetic contract
   - Legal G3: BLOCKED at post-execution with `LEGAL_EVIDENCE_MISMATCH`, on another separate synthetic contract
 
 The Health records govern the internal consistency of the supplied external interaction snapshot. They do not establish whether the synthetic drug pair clinically interacts, and Portotify did not compute or replace the external interaction conclusion in these recorded executions.
 
-Legal G2 and G3 are independently scoped observations against separate synthetic contracts — not a same-input, single-variable comparison with each other or with the Legal G1 batch. For both blocked cases, the rejected pre-block provider output was not preserved in the public-facing response.
+Legal G2 and G3 are independently scoped observations against separate synthetic contracts, not a same-input, single-variable comparison with each other or with the Legal G1 batch. For both blocked cases, the rejected pre-block provider output was not preserved in the public-facing response.
 
 **This production evidence is distinct from the recorded mock evidence in this same directory.** `legal_execute.json` (below, under "Allow Outcomes") is a separate, `ENGINE_PROVIDER=mock` deterministic example and is not affected by, or a substitute for, the Legal production projection described here.
 
@@ -39,14 +41,24 @@ These are frozen public-safe projections from synthetic production-environment e
 
 ### Recorded mock governance responses
 
-The governance-response JSON files in this directory use `ENGINE_PROVIDER=mock` unless the artifact explicitly states otherwise.
+The governance-response JSON files listed under "Allow Outcomes" and "Block Outcomes" below use `ENGINE_PROVIDER=mock` unless the artifact explicitly states otherwise.
 
-These files are deterministic, reproducible examples of selected ALLOW, BLOCK, and human-review-related outcomes.
+They record deterministic mock executions generated locally in May 2026. They show selected ALLOW and BLOCK outcomes, including one that points to human review. They have not been re-run against the current implementation for this repository.
 
-### Current benchmark: September 2026
+### Curated static artifacts
 
-`LATENCY_BENCHMARK_2026-09-19.md` is the current public benchmark summary for
-run `20260919T120620Z-d3f844`. It reports an A-B-A comparison of
+Files `03` to `06` are curated illustrations of one high-risk example. They are not recorded runs, and they are not evidence of current system state. `04` identifies itself as `curated_static_demo` and carries a placeholder hash, and `05` identifies itself as `static_public_demo`. The timestamps inside these files belong to the illustration. The example domain, `treasury`, is not one of the 11 domains represented in this repository.
+
+### Published synthetic research
+
+Effect authorization and continuing authority are not evidenced by the files in this directory. They are examined in published synthetic research, summarized with its limits in the [repository README](../README.md#published-research-on-effect-authorization). That research is a separate evidence class and is not production evidence.
+
+### Latest published benchmark: September 2026
+
+`LATENCY_BENCHMARK_2026-09-19.md` is the most recent benchmark published here. It
+is dated 19 September 2026, describes the version tested then, and is not a
+measurement of the current implementation. The report calls itself current; read
+that as of its date. It summarizes run `20260919T120620Z-d3f844`. It reports an A-B-A comparison of
 `gpt-4o-mini` and `claude-haiku-4-5-20251001` across the final five-domain
 paired set only: decision, courier, health, insurance_claims, and legal.
 
@@ -63,7 +75,7 @@ and the private closure document are not published here.
 
 `LATENCY_BENCHMARK_2026-05-27.md` and `latency/` contain the preserved May
 benchmark material recorded against the production Render endpoint. These are
-historical artifacts, not the current benchmark.
+historical artifacts, not the latest published benchmark.
 
 The May v1 `server_avg` was based on recorded `server_duration_ms` while
 engine timing was unavailable. It must not be silently reinterpreted as, or
@@ -108,14 +120,18 @@ every model, provider, prompt, domain, or future implementation.
 
 ---
 
-## Governance Flow Evidence
+## Governance Flow Illustrations
 
-| File | Scenario | Demonstrates |
+These four files are curated static artifacts, not recorded runs.
+
+| File | Scenario | Illustrates |
 |---|---|---|
-| `03_governance_high_risk_execute.json` | High-risk execution flow | Recorded risk tier classification and governance controls |
-| `04_capsule_detail.json` | Decision capsule detail | Recorded governance artifact structure and lineage fields |
-| `05_governance_health.json` | Governance health endpoint | Recorded risk distribution, capsule count, and system overview |
-| `06_review_flow_lineage.json` | Human review flow | Recorded separate review workflow and linked decision lineage |
+| `03_governance_high_risk_execute.json` | High-risk execution flow | Risk tier and governance control fields |
+| `04_capsule_detail.json` | Decision capsule detail | Capsule structure and lineage fields. The hash is a placeholder, not a real digest |
+| `05_governance_health.json` | Governance health snapshot | The shape of a health overview. Not a live or current status |
+| `06_review_flow_lineage.json` | Human review flow | A review workflow kept separate from the decision state |
+
+In these files, `committed` is the state of a decision record. The review outcome `approved_with_controls` is evidence that a review was completed. Neither one shows that an external action was authorized or executed.
 
 ---
 
@@ -131,7 +147,7 @@ every model, provider, prompt, domain, or future implementation.
 
 | File | Scenario | Demonstrates |
 |---|---|---|
-| `LATENCY_BENCHMARK_2026-09-19.md` | Current September 2026 A-B-A benchmark across 5 admissible paired domains | Public-safe summary of the authoritative paired latency results and limitations |
+| `LATENCY_BENCHMARK_2026-09-19.md` | September 2026 A-B-A benchmark (latest published) across 5 admissible paired domains | Public-safe summary of the authoritative paired latency results and limitations |
 | `LATENCY_BENCHMARK_2026-05-27.md` | Historical May 2026 benchmark across 4 domains, plus mock baseline data | Preserved legacy latency measurements and governance-overhead observations for the tested combinations |
 | `FINDING_OPENAI_NONDETERMINISM.md` | openai/credit: same governance-relevant payload content, opposite outcomes across two runs | Preserved evidence that runtime-produced artifacts can differ across executions and should be governed as actually produced |
 
@@ -144,7 +160,7 @@ every model, provider, prompt, domain, or future implementation.
 | `latency/raw/anthropic_*.json` | Anthropic benchmark runs: career, credit, decision, finance |
 | `latency/raw/mock_*.json` | Mock engine baseline runs |
 
-Files marked **v2 run** in the manifest contain `engine_ms` and `overhead_ms` fields. Hashes in `BENCHMARK_MANIFEST.md` can be independently verified against the preserved raw files.
+Files marked **v2 run** in the manifest contain `engine_ms` and `overhead_ms` fields. Hashes in `BENCHMARK_MANIFEST.md` can be checked against the preserved raw files after converting their line endings to CRLF. Without that step, files obtained from GitHub do not match. See [erratum 8](ERRATA.md#8-line-endings-and-the-may-2026-benchmark-hashes).
 
 ---
 

@@ -90,7 +90,7 @@ Narration:
 
 "This does not mean every external action is universally blocked.
 
-It demonstrates a narrower rule: in this recorded boundary case, the required authority and controls were not established, so the proposed consequence was rejected fail-closed.
+It demonstrates a narrower rule: in this illustrated boundary case, the required authority and controls were not established, so the proposed consequence was rejected fail-closed.
 
 An external-action signal is not itself a governance verdict."
 

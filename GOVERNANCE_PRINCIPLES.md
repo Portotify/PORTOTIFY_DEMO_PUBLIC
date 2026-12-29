@@ -1,7 +1,7 @@
 # Portotify Governance Principles
 
 **Status:** Public Governance Principles  
-**Updated:** 19 August 2026
+**Updated:** 29 December 2026
 
 ## Purpose
 
@@ -148,6 +148,7 @@ For example:
 - evidence that a previous decision was allowed is not permission for another decision
 - evidence that an external system approved something is not automatically Portotify approval
 - evidence describing an event does not itself establish authority for a different consequence
+- a valid signature shows that a record is unchanged, not that the authority it describes is still current
 
 Evidence and authority may be related.
 
@@ -174,6 +175,8 @@ Authority used for a governed consequence must remain valid for the consequence 
 This principle does not require one specific implementation mechanism.
 
 Freshness may be established differently by different governed architectures.
+
+An ALLOW verdict is not, by itself, authorization of an external effect. See principle 16.
 
 ---
 
@@ -287,6 +290,23 @@ Portotify may publish:
 without publishing the internal mechanisms used to enforce those boundaries.
 
 Public transparency does not require exposing controls in a way that weakens them.
+
+---
+
+## 16. An External Effect Needs Its Own, Current Authority
+
+Admitting a decision and authorizing an external effect are different governance questions.
+
+Authorization of an effect concerns one specific effect. It asks whether that effect is admissible and whether the relevant authority is still valid when the effect is about to be committed.
+
+Four boundaries follow:
+
+- **A previous approval is not continuing authority.** Authority can end after an approval was given.
+- **Commitment is not execution.** Authority confirmed at commitment does not establish what a target system does afterwards. Revocation after commitment may come too late to stop the effect. Whether it can still stop depends on the target.
+- **Admissible is not suitable.** Valid authority does not establish that an action serves its business purpose. That can require conditions specific to the intent.
+- **A record is not a permission.** Evidence of an authorization, including signed evidence, does not renew it.
+
+**Scope of this principle.** The current implementation applies it to refunds, as a pilot. It is not a claim about other types of effect or about production availability. Public support is limited to [published synthetic research](README.md#published-research-on-effect-authorization).
 
 ---
 

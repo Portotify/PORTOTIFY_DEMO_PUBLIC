@@ -16,6 +16,22 @@ The page replays nine public-safe recorded execution cards from synthetic produc
 
 The source executions used synthetic inputs in the production environment.
 
+## What the cards show
+
+The nine cards are decision and output admission evidence, published in August 2026 and preserved as recorded. The projections do not state the execution dates. The Decision, HRTech and Health projections record no external write and no tool call. The Legal projection does not contain those fields. `COMMITTED` is the state of a decision record. It does not mean that an external action was executed.
+
+## Effect authorization section
+
+A separate section of the page explains effect authorization and continuing authority. It is supported by published synthetic research, not by the nine cards:
+
+- RESEARCH-001: [repository](https://github.com/Portotify/public-services-ai-research), [DOI 10.5281/zenodo.25217673](https://doi.org/10.5281/zenodo.25217673)
+- RESEARCH-002: [repository](https://github.com/Portotify/evren-operational-decision-research), [DOI 10.5281/zenodo.25528515](https://doi.org/10.5281/zenodo.25528515)
+- RESEARCH-003: [repository](https://github.com/Portotify/bilge-evren-integrated-public-service-research), [DOI 10.5281/zenodo.25656361](https://doi.org/10.5281/zenodo.25656361)
+
+This research is not production evidence. Its scope and limits are stated on the page and in the [repository README](../README.md#published-research-on-effect-authorization).
+
+## Interpretation limits of the recorded cards
+
 The Health records govern the internal consistency of the supplied external interaction snapshot. They do not establish whether the synthetic drug pair clinically interacts, and Portotify did not compute or replace the external interaction conclusion in these recorded executions.
 
 Legal G2 and G3 are independently scoped observations, each against its own separate synthetic contract. They are not a same-input, single-variable comparison with each other or with the Legal G1 batch. For both blocked cases, the rejected pre-block provider output was not preserved in the public-facing response, so the underlying model text is not independently reconstructed here.
